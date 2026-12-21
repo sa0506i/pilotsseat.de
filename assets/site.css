@@ -1,0 +1,183 @@
+/* pilotsseat.de – styles from the Pilot’s Seat design system (PilotsSeat repo: docs/design/design-system.md,
+   docs/design/tokens.json, skin "classic"). Dark only, like the app. Change the tokens there first, then the
+   values below. Fonts: B612 and B612 Mono (SIL OFL, fonts/OFL.txt), self-hosted: nothing loads from third parties. */
+@font-face { font-family: "B612"; src: url("fonts/B612-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "B612"; src: url("fonts/B612-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "B612 Mono"; src: url("fonts/B612Mono-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  /* color tokens, skin classic */
+  --background: #000000;
+  --surface: #121316;
+  --text: #e8eaed;
+  --text-muted: #9aa0a6;
+  --accent: #4fc3f7;
+  --on-accent: #000000;
+  --pro: #ffd21f;            /* = lamp-free */
+  --instrument-face: #121417;
+  --bezel: #2a2e35;
+  --bevel-light: #4a505a;
+  --bevel-shade: #15171b;
+  --scale-ink: #f2f1ec;
+  --needle: #ffffff;
+  --attitude-sky: #2f6fb0;
+  --attitude-ground: #7a4f2a;
+  --lamp-live: #5cf27a;
+  --lamp-sim: #3fd3e0;
+  --lamp-free: #ffd21f;
+  --flag-off: #e53935;
+  --on-flag-off: #000000;
+  --ok: #66bb6a;
+  --caution: #ffb300;
+  /* type: the app's styles at web size (app body 15 dp → 17 px here, the rest in proportion) */
+  --sans: "B612", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "B612 Mono", ui-monospace, Consolas, monospace;
+  /* spacing 4 px base: space-1 … space-8 */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-7: 32px; --space-8: 40px;
+  /* shape and lines */
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --radius-full: 9999px;
+  --stroke-hairline: 1px; --stroke-selected: 2px; --stroke-focus: 2px; --focus-offset: 2px;
+  --touch-min: 48px; --icon-md: 20px; --icon-sm: 16px;
+  --opacity-pressed: .7;
+  --measure: 44rem; --wide: 68rem;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--background); color: var(--text); font: 17px/1.55 var(--sans); -webkit-text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
+body { margin: 0; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .15em; }
+a:active { opacity: var(--opacity-pressed); }
+:focus-visible { outline: var(--stroke-focus) solid var(--accent); outline-offset: var(--focus-offset); border-radius: 2px; }
+img, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.25; margin: 0; font-weight: 700; }
+h1 { font-size: clamp(1.75rem, 4.5vw, 2.4rem); }
+h2 { font-size: 1.6rem; margin-top: var(--space-8); }   /* title */
+h3 { font-size: 1.2rem; margin-top: var(--space-6); }   /* heading */
+p { margin: .6rem 0; }
+ul { padding-left: 1.2rem; }
+li { margin: .3rem 0; }
+b, strong { font-weight: 700; }
+.lead { font-size: 1.25rem; line-height: 1.45; max-width: 38rem; }
+.muted, .meta { color: var(--text-muted); }
+.meta { font-size: .9rem; }
+.mono { font-family: var(--mono); }
+.wrap { max-width: var(--wide); margin: 0 auto; padding: 0 var(--space-4); }
+.narrow { max-width: var(--measure); }
+section { scroll-margin-top: 4.5rem; }
+
+/* icons: Lucide, 2 px stroke, round caps, text colour */
+.ic { width: var(--icon-md); height: var(--icon-md); flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ic.sm { width: var(--icon-sm); height: var(--icon-sm); }
+
+/* ------------------------------------------------------------------ header: the status bar is the model */
+.site-nav { position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: var(--stroke-hairline) solid var(--bezel); }
+.site-nav .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-6); min-height: 3.5rem; }
+.site-nav .brand { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text); text-decoration: none; margin-right: auto; padding: var(--space-3) 0; }
+.site-nav .links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
+.site-nav .links a { color: var(--text); text-decoration: none; display: inline-flex; align-items: center; min-height: var(--touch-min); border-bottom: var(--stroke-selected) solid transparent; }
+.site-nav .links a:hover { color: var(--accent); }
+.site-nav .links a[aria-current="page"] { border-bottom-color: var(--accent); }
+@media (max-width: 40rem) { .site-nav .links { gap: 0 var(--space-4); font-size: .95rem; } .site-nav .links .opt { display: none; } }
+
+main { padding: var(--space-7) 0 var(--space-8); }
+
+/* ------------------------------------------------------------------ hero */
+.hero { padding: var(--space-6) 0 var(--space-2); }
+.wordmark { font-size: clamp(2rem, 6.5vw, 3.4rem); letter-spacing: .08em; text-transform: uppercase; line-height: 1.1; }
+.hero .lead { margin-top: var(--space-4); }
+.hero p { max-width: 40rem; }
+.pill { display: inline-flex; align-items: center; gap: var(--space-3); margin: var(--space-4) 0 0; padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3); border: var(--stroke-hairline) solid var(--bezel); border-radius: var(--radius-full); font-size: .95rem; }
+.lamp { width: 10px; height: 10px; border-radius: 50%; background: var(--lamp-live); box-shadow: 0 0 6px var(--lamp-live); flex: none; display: inline-block; }
+.lamp.sim { background: var(--lamp-sim); box-shadow: 0 0 6px var(--lamp-sim); }
+.lamp.free { background: var(--lamp-free); box-shadow: 0 0 6px var(--lamp-free); }
+
+/* a screenshot in a raised bezel, lit from above like the instruments' ring */
+.screen { border-radius: var(--radius-lg); padding: 6px; background: linear-gradient(var(--bevel-light), var(--bezel) 30%, var(--bevel-shade)); }
+.screen img { width: 100%; border-radius: calc(var(--radius-lg) - 6px); background: var(--instrument-face); }
+figure { margin: 0; }
+figcaption { color: var(--text-muted); font-size: .9rem; margin-top: var(--space-2); }
+.hero figure { margin-top: var(--space-7); }
+
+/* ------------------------------------------------------------------ lists: lines, not boxes (design system 2026-12-19) */
+.rows { list-style: none; padding: 0; margin: var(--space-4) 0 0; }
+.rows > li { display: grid; grid-template-columns: var(--icon-md) 1fr; gap: 0 var(--space-4); padding: var(--space-4) 0; margin: 0; border-bottom: var(--stroke-hairline) solid var(--bezel); }
+.rows > li > .ic { margin-top: .2rem; }
+.rows.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-7); }
+@media (max-width: 44rem) { .rows.cols { grid-template-columns: 1fr; } }
+.rows p { margin: .15rem 0 0; color: var(--text-muted); }
+
+/* the six instruments: label as printed on the dial */
+.instruments > li { grid-template-columns: 3.6rem 1fr; }
+.dial-label { align-self: start; text-align: center; font-size: 11px; line-height: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--scale-ink); background: var(--instrument-face); border: 2px solid var(--bezel); border-radius: var(--radius-full); padding: var(--space-2) 0; margin-top: .1rem; }
+
+/* status lamps legend */
+.lamps { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+.lamps li { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0; color: var(--text-muted); font-size: .95rem; }
+
+/* ------------------------------------------------------------------ gallery */
+.gallery { display: grid; gap: var(--space-7) var(--space-6); grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); margin-top: var(--space-5); }
+.gallery .screen { padding: 4px; border-radius: 12px; }
+.gallery .screen img { border-radius: 8px; }
+.gallery figcaption { display: grid; grid-template-columns: var(--icon-md) 1fr; gap: 0 var(--space-3); color: var(--text); font-size: 1rem; margin-top: var(--space-3); }
+.gallery figcaption .ic { margin-top: .2rem; }
+.gallery figcaption span span { color: var(--text-muted); }
+
+/* Pro marker: the app's crown in `pro` */
+.pro { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--pro); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; vertical-align: .1em; margin-left: var(--space-1); }
+.pro .ic { width: 14px; height: 14px; }
+
+/* ------------------------------------------------------------------ Free and Pro */
+.plans { width: 100%; border-collapse: collapse; margin-top: var(--space-4); }
+.plans th, .plans td { text-align: left; font-weight: 400; padding: var(--space-3) var(--space-2); border-bottom: var(--stroke-hairline) solid var(--bezel); vertical-align: top; }
+.plans thead th { font-size: .9rem; color: var(--text-muted); font-weight: 400; border-bottom-width: var(--stroke-selected); }
+.plans tbody th { font-weight: 700; }
+.plans thead th.c { color: var(--text); font-weight: 700; }
+.plans .c { text-align: center; width: 5.5rem; }
+.plans td.c .ic { margin: 0 auto; }
+.plans .yes { color: var(--ok); }
+.plans .no { color: var(--text-muted); }
+.plans th span { display: block; color: var(--text-muted); font-size: .9rem; font-weight: 400; }
+.plans thead .c .ic { display: inline-block; vertical-align: -2px; margin-right: var(--space-1); color: var(--pro); }
+@media (max-width: 30rem) { .plans .c { width: 3.6rem; } .plans thead .c .ic { display: block; margin: 0 auto 2px; } }
+
+/* ------------------------------------------------------------------ buttons (Button.md) */
+.btn { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--touch-min); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); font-weight: 700; text-decoration: none;
+  background: var(--accent); color: var(--on-accent); }
+.btn.secondary { background: transparent; color: var(--text); border: var(--stroke-hairline) solid var(--bezel); }
+.btn:active { opacity: var(--opacity-pressed); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+
+/* ------------------------------------------------------------------ notice (PanelNotice.md: surface card, radius-md) */
+.notice { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3) var(--space-4); align-items: start; background: var(--surface); border-radius: var(--radius-md); padding: var(--space-4) var(--space-5); margin-top: var(--space-8); }
+.notice p { margin: 0; }
+.flag { display: inline-block; background: var(--flag-off); color: var(--on-flag-off); font-size: 11px; line-height: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border-radius: var(--radius-sm); padding: var(--space-1) var(--space-2); margin-top: .25rem; }
+
+/* ------------------------------------------------------------------ FAQ: native disclosure, no script */
+.faq { margin-top: var(--space-4); border-top: var(--stroke-hairline) solid var(--bezel); }
+.faq details { border-bottom: var(--stroke-hairline) solid var(--bezel); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); min-height: var(--touch-min); padding: var(--space-3) 0; font-weight: 700; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .ic { color: var(--text-muted); transition: transform .15s; }
+.faq details[open] summary .ic { transform: rotate(180deg); }
+.faq details p { margin: 0 0 var(--space-4); color: var(--text-muted); max-width: 46rem; }
+
+/* ------------------------------------------------------------------ legal pages */
+.legal h2 { padding-top: var(--space-5); border-top: var(--stroke-hairline) solid var(--bezel); }
+.legal h1 + .meta { margin-top: var(--space-2); }
+.toc { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-4) 0 var(--space-6); font-size: .95rem; }
+.summary { background: var(--surface); border-radius: var(--radius-md); padding: var(--space-2) var(--space-5); margin: var(--space-4) 0; }
+address { font-style: normal; }
+
+/* ------------------------------------------------------------------ footer */
+.site-footer { border-top: var(--stroke-hairline) solid var(--bezel); color: var(--text-muted); font-size: .9rem; padding: var(--space-5) 0 var(--space-7); }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); }
+.site-footer a { color: var(--text-muted); }
+.site-footer a:hover { color: var(--accent); }
+.site-footer p { margin: var(--space-3) 0 0; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media print { .site-nav, .site-footer nav { display: none; } html { background: #fff; color: #000; } }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
