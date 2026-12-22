@@ -124,9 +124,32 @@ figcaption { color: var(--text-muted); font-size: .9rem; margin-top: var(--space
 .gallery figcaption .ic { margin-top: .2rem; }
 .gallery figcaption span span { color: var(--text-muted); }
 
+/* one screenshot beside its text */
+.split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-6) var(--space-7); align-items: start; margin-top: var(--space-5); }
+.split .rows { margin-top: 0; }
+.split .rows > li:first-child { padding-top: 0; }
+@media (max-width: 44rem) { .split { grid-template-columns: 1fr; } }
+.shot .screen { padding: 4px; border-radius: 12px; }
+.shot .screen img { border-radius: 8px; }
+.shot figcaption { display: grid; grid-template-columns: var(--icon-md) 1fr; gap: 0 var(--space-3); color: var(--text); font-size: 1rem; margin-top: var(--space-3); }
+.shot figcaption .ic { margin-top: .2rem; }
+.shot figcaption span span { color: var(--text-muted); }
+
 /* Pro marker: the app's crown in `pro` */
 .pro { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--pro); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; vertical-align: .1em; margin-left: var(--space-1); }
 .pro .ic { width: 14px; height: 14px; }
+
+/* Free/Pro comparison: two screenshots stacked, a range input over them moves the split (--split) */
+.compare-list { display: grid; gap: var(--space-7); margin-top: var(--space-6); }
+.compare-ends { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: var(--space-2); }
+.pro-ink { color: var(--pro); }
+.compare-view { position: relative; overflow: hidden; border-radius: calc(var(--radius-lg) - 6px); --split: 50%; }
+.compare .compare-view img { border-radius: 0; }
+.compare-top { position: absolute; inset: 0; height: 100%; clip-path: inset(0 0 0 var(--split)); }
+.compare-handle { position: absolute; inset-block: 0; left: var(--split); width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; }
+.compare-handle .ic { position: absolute; top: 50%; left: 50%; width: var(--touch-min); max-width: none; height: var(--touch-min); padding: var(--space-3); margin: calc(var(--touch-min) / -2); border-radius: var(--radius-full); background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 3px var(--background); }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.compare:focus-within { outline: var(--stroke-focus) solid var(--accent); outline-offset: var(--focus-offset); }
 
 /* ------------------------------------------------------------------ Free and Pro */
 .plans { width: 100%; border-collapse: collapse; margin-top: var(--space-4); }

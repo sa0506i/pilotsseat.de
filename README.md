@@ -1,16 +1,16 @@
 # pilotsseat.de
 
-Website of the Pilot’s Seat app, served by GitHub Pages from `main` (root), custom domain `pilotsseat.de` (`CNAME`). No build step, no JavaScript, no third-party requests: the B612 fonts (SIL OFL, `assets/fonts/OFL.txt`) are self-hosted and the icons (Lucide, ISC) are inlined as SVG.
+Website of the Pilot’s Seat app, served by GitHub Pages from `main` (root), custom domain `pilotsseat.de` (`CNAME`). No build step, no third-party requests, and JavaScript only for the two Free/Pro comparison sliders on the product page (a few inline lines; without it they stay at 50 %): the B612 fonts (SIL OFL, `assets/fonts/OFL.txt`) are self-hosted and the icons (Lucide, ISC) are inlined as SVG.
 
 | Path                 | Content                                                                                                         |
 | -------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `index.html`         | Product page: instruments, how it works, features with screenshots, Free and Pro, FAQ, contact                  |
+| `index.html`         | Product page along a flight: at the gate, in the air, after landing; then Free and Pro, FAQ, contact            |
 | `privacy/index.html` | Privacy policy (English `#privacy`, German `#datenschutz`, deletion `#delete-data`) and terms of use (`#terms`) |
 | `support/index.html` | Support contact and common questions                                                                            |
 | `imprint/index.html` | Imprint (§ 5 DDG) of Sapifex UG (haftungsbeschränkt)                                                            |
 | `404.html`           | Page not found (absolute paths, GitHub Pages serves it at any depth)                                            |
 | `assets/site.css`    | Styles from the Pilot’s Seat design system (skin "classic")                                                     |
-| `assets/img/`        | Store screenshots (2272 × 1278) and the app icon                                                                |
+| `assets/img/`        | Store screenshots (2272 × 1278), the Free/Pro comparison pairs (`compare-*.webp`) and the app icon              |
 
 ## Editing rules
 
