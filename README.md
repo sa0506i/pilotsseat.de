@@ -10,14 +10,14 @@ Website of the Pilot’s Seat app, served by GitHub Pages from `main` (root), cu
 | `imprint/index.html` | Imprint (§ 5 DDG) of Sapifex UG (haftungsbeschränkt)                                                            |
 | `404.html`           | Page not found (absolute paths, GitHub Pages serves it at any depth)                                            |
 | `assets/site.css`    | Styles from the Pilot’s Seat design system (skin "classic")                                                     |
-| `assets/img/`        | Store screenshots (2272 × 1278), the Free/Pro comparison pairs (`compare-*.webp`) and the app icon              |
+| `assets/img/`        | Store screenshots (PNG, 2272 × 1278), their WebP copies for the page, the Free/Pro pairs (`compare-*.webp`), icon |
 
 ## Editing rules
 
 - Colours, type, spacing and lines follow the app's design system (PilotsSeat repo: `docs/design/design-system.md`, `docs/design/tokens.json`). Change the tokens there first, then the custom properties at the top of `assets/site.css`. Dark only, like the app; lists are lines, not boxes; `accent` only for links and buttons.
 - Icons: Lucide only, from the app's fixed mapping, inlined as `<svg class="ic" viewBox="0 0 24 24">`.
 - Every content change on a legal page bumps its "Last updated" / "Stand" date in the same commit. The privacy policy must match the app and the store privacy forms (Play data safety, App Store App Privacy).
-- Screenshots and the icon come from the PilotsSeat repository (`docs/release/store-screenshots/<date>/web/`, `assets/pilotsseat-icons/`); copy them over when they change.
+- Screenshots and the icon come from the PilotsSeat repository (`docs/release/store-screenshots/<date>/web/`, `assets/pilotsseat-icons/`); copy them over when they change. The page shows WebP copies without the black bars (rows 128 to 1150): `<name>.webp` (2272 × 1022) and `<name>-1136.webp` for phones; make both again from a new PNG.
 
 ## Publishing (GitHub Pages)
 

@@ -45,7 +45,7 @@
 
 * { box-sizing: border-box; }
 html { background: var(--background); color: var(--text); font: 17px/1.55 var(--sans); -webkit-text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
-body { margin: 0; }
+body { margin: 0; overflow-wrap: break-word; }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .15em; }
 a:active { opacity: var(--opacity-pressed); }
 :focus-visible { outline: var(--stroke-focus) solid var(--accent); outline-offset: var(--focus-offset); border-radius: 2px; }
@@ -78,7 +78,6 @@ section { scroll-margin-top: 4.5rem; }
 .site-nav .links a { color: var(--text); text-decoration: none; display: inline-flex; align-items: center; min-height: var(--touch-min); border-bottom: var(--stroke-selected) solid transparent; }
 .site-nav .links a:hover { color: var(--accent); }
 .site-nav .links a[aria-current="page"] { border-bottom-color: var(--accent); }
-@media (max-width: 40rem) { .site-nav .links { gap: 0 var(--space-4); font-size: .95rem; } .site-nav .links .opt { display: none; } }
 
 main { padding: var(--space-7) 0 var(--space-8); }
 
@@ -143,12 +142,12 @@ figcaption { color: var(--text-muted); font-size: .9rem; margin-top: var(--space
 .compare-list { display: grid; gap: var(--space-7); margin-top: var(--space-6); }
 .compare-ends { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: var(--space-2); }
 .pro-ink { color: var(--pro); }
-.compare-view { position: relative; overflow: hidden; border-radius: calc(var(--radius-lg) - 6px); --split: 50%; }
-.compare .compare-view img { border-radius: 0; }
+.compare-view { position: relative; overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; border-radius: calc(var(--radius-lg) - 6px); --split: 50%; }
+.compare .compare-view img { border-radius: 0; pointer-events: none; }
 .compare-top { position: absolute; inset: 0; height: 100%; clip-path: inset(0 0 0 var(--split)); }
 .compare-handle { position: absolute; inset-block: 0; left: var(--split); width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; }
 .compare-handle .ic { position: absolute; top: 50%; left: 50%; width: var(--touch-min); max-width: none; height: var(--touch-min); padding: var(--space-3); margin: calc(var(--touch-min) / -2); border-radius: var(--radius-full); background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 3px var(--background); }
-.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 .compare:focus-within { outline: var(--stroke-focus) solid var(--accent); outline-offset: var(--focus-offset); }
 
 /* ------------------------------------------------------------------ Free and Pro */
@@ -199,6 +198,42 @@ address { font-style: normal; }
 .site-footer a { color: var(--text-muted); }
 .site-footer a:hover { color: var(--accent); }
 .site-footer p { margin: var(--space-3) 0 0; }
+
+/* ------------------------------------------------------------------ phones
+   upright: the brand row scrolls away and the row with the links stays; screenshots run from edge to edge */
+@media (max-width: 40rem) {
+  html { scroll-padding-top: 3.5rem; }
+  section { scroll-margin-top: 0; }
+  main { padding-top: var(--space-4); }
+  .site-nav { top: -2.75rem; }
+  .site-nav .wrap { gap: 0; }
+  .site-nav .brand { flex: 0 0 100%; height: 2.75rem; padding: 0; display: flex; align-items: center; }
+  .site-nav .links { flex: 1; flex-wrap: nowrap; justify-content: space-between; font-size: .9rem; }
+  .site-nav .links a { white-space: nowrap; }
+  .hero { padding-top: var(--space-4); }
+  .hero figure { margin-top: var(--space-6); }
+  h2 { font-size: 1.45rem; }
+  .screen, .gallery .screen, .shot .screen { margin-inline: calc(-1 * var(--space-4)); padding: 3px 0; border-radius: 0; }
+  .screen img, .gallery .screen img, .shot .screen img, .compare-view { border-radius: 0; }
+  .gallery { grid-template-columns: minmax(0, 1fr); }
+  .notice { grid-template-columns: 1fr; justify-items: start; padding: var(--space-4); }
+  .notice .flag { margin-top: 0; }
+  .plans th:first-child { padding-left: 0; }
+  /* the map pair: only its right part (aircraft, Munich, the Alps, the night side), so names stay readable */
+  .compare-map .compare-view { aspect-ratio: 4 / 3; }
+  .compare-map .compare-view img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+  .compare-handle .ic { width: 36px; height: 36px; padding: var(--space-2); margin: -18px; box-shadow: 0 0 0 2px var(--background); }
+  .site-footer nav a, .toc a { display: inline-flex; align-items: center; min-height: var(--touch-min); }
+  .site-footer nav, .toc { gap: 0 var(--space-5); }
+  .btn { flex: 1 1 auto; justify-content: center; }
+}
+@media (max-width: 22rem) { .site-nav .links { font-size: .8rem; } }
+/* on its side a phone has no height to spare: the header scrolls away */
+@media (max-height: 30rem) and (orientation: landscape) {
+  html { scroll-padding-top: 0; }
+  section { scroll-margin-top: 0; }
+  .site-nav { position: static; }
+}
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media print { .site-nav, .site-footer nav { display: none; } html { background: #fff; color: #000; } }
