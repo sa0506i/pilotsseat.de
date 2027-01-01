@@ -90,6 +90,7 @@ main { padding: var(--space-7) 0 var(--space-8); }
 .lamp { width: 10px; height: 10px; border-radius: 50%; background: var(--lamp-live); box-shadow: 0 0 6px var(--lamp-live); flex: none; display: inline-block; }
 .lamp.sim { background: var(--lamp-sim); box-shadow: 0 0 6px var(--lamp-sim); }
 .lamp.free { background: var(--lamp-free); box-shadow: 0 0 6px var(--lamp-free); }
+.lamp.armed { opacity: .4; box-shadow: none; }   /* opacity-lamp-armed */
 
 /* a screenshot in a raised bezel, lit from above like the instruments' ring */
 .screen { border-radius: var(--radius-lg); padding: 6px; background: linear-gradient(var(--bevel-light), var(--bezel) 30%, var(--bevel-shade)); }
@@ -114,6 +115,7 @@ figcaption { color: var(--text-muted); font-size: .9rem; margin-top: var(--space
 /* status lamps legend */
 .lamps { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
 .lamps li { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0; color: var(--text-muted); font-size: .95rem; }
+.lamps .flag { margin-top: 0; }
 
 /* ------------------------------------------------------------------ gallery */
 .gallery { display: grid; gap: var(--space-7) var(--space-6); grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); margin-top: var(--space-5); }
